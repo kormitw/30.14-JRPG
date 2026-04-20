@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dn1xbc5px8irp"]
+
+[ext_resource type="Texture2D" uid="uid://bnjc76kqbgrai" path="res://Sprites/Tiles/Transparent/creature_014.png" id="1_xl3td"]
+
+[node name="BattlePlayer" type="TextureButton" unique_id=136000718]
+self_modulate = Color(0.10779489, 0.7526042, 0.12794518, 1)
+offset_left = 167.0
+offset_top = 1.0
+offset_right = 199.0
+offset_bottom = 33.0
+texture_normal = ExtResource("1_xl3td")

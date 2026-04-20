@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bm8ksgmq0j4ug"]
+
+[ext_resource type="Texture2D" uid="uid://foieb2avebld" path="res://Sprites/9patchrect.webp" id="1_mbtt4"]
+[ext_resource type="Script" uid="uid://cxecnjv30qlg2" path="res://menu_window.gd" id="2_2ojj0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxp8w"]
+atlas = ExtResource("1_mbtt4")
+region = Rect2(136, 400, 128, 128)
+
+[node name="menu_window" type="NinePatchRect" unique_id=1701722213]
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_oxp8w")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("2_2ojj0")
