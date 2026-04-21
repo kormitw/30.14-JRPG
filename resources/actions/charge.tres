@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://uhau35t8cc0m"]
+
+[ext_resource type="Script" uid="uid://j2aremf0r0x4" path="res://scripts/action.gd" id="1_1hjgu"]
+
+[resource]
+script = ExtResource("1_1hjgu")
+action_name = "Charge"
+type = 4
+base_power = 0
+metadata/_custom_type_script = "uid://j2aremf0r0x4"

@@ -1,44 +1,31 @@
 [gd_scene format=3 uid="uid://bpxn01f3qr7be"]
 
-[ext_resource type="Theme" uid="uid://cb1afaujfa3u7" path="res://default_theme.tres" id="1_ip7xm"]
-[ext_resource type="Script" uid="uid://djax82d5jdqnq" path="res://battle.gd" id="2_mhv3b"]
+[ext_resource type="Script" uid="uid://ckbskvv75foh7" path="res://scripts/battle.gd" id="1_i431l"]
 [ext_resource type="PackedScene" uid="uid://bm8ksgmq0j4ug" path="res://menu_window.tscn" id="2_oxp8w"]
-[ext_resource type="PackedScene" uid="uid://ckc80j1j1o4lo" path="res://battle_enemy.tscn" id="3_0npn6"]
-[ext_resource type="Script" uid="uid://b53uev5iaknim" path="res://options.gd" id="4_lcjiy"]
-[ext_resource type="PackedScene" uid="uid://dn1xbc5px8irp" path="res://battle_player.tscn" id="4_mhv3b"]
-[ext_resource type="Texture2D" uid="uid://ccfn5fpswhv4v" path="res://Sprites/Tiles/Transparent/creature_028.png" id="5_lcjiy"]
-[ext_resource type="Texture2D" uid="uid://cr8fnx80i5rik" path="res://Sprites/Tiles/Transparent/creature_029.png" id="6_ol6im"]
-[ext_resource type="Texture2D" uid="uid://c0d4ewqb6ga06" path="res://Sprites/Tiles/Transparent/creature_064.png" id="7_b1i6x"]
+[ext_resource type="Script" uid="uid://cxgvrehxrhhki" path="res://battle_enemy.gd" id="6_b1i6x"]
+[ext_resource type="Script" uid="uid://cjokyk8pyq3h6" path="res://battle_player.gd" id="8_sl0w2"]
 
-[node name="Battle" type="Control" unique_id=1477971850]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1.0
-offset_right = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_ip7xm")
-script = ExtResource("2_mhv3b")
+[node name="Battle" type="Node" unique_id=2042946899]
+script = ExtResource("1_i431l")
 
 [node name="BackgroundTemp" type="ColorRect" parent="." unique_id=1883632944]
-layout_mode = 0
-offset_right = 319.0
-offset_bottom = 181.0
+offset_left = -769.0
+offset_top = -47.0
+offset_right = -142.0
+offset_bottom = 416.0
 color = Color(0, 0, 0, 1)
 
 [node name="Bottom" type="HBoxContainer" parent="." unique_id=33372306]
 custom_minimum_size = Vector2(200, 48)
-layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -48.0
-offset_right = 100.0
+offset_left = -555.0
+offset_top = -47.0
+offset_right = -355.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 1
@@ -46,110 +33,95 @@ alignment = 1
 
 [node name="Enemies" parent="Bottom" unique_id=1701722213 instance=ExtResource("2_oxp8w")]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="Players" parent="Bottom" unique_id=1852015464 instance=ExtResource("2_oxp8w")]
 layout_mode = 2
 size_flags_stretch_ratio = 1.5
+mouse_filter = 1
 
-[node name="Options" parent="." unique_id=1337348896 instance=ExtResource("2_oxp8w")]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -76.5
-offset_top = -48.0
-offset_right = -21.5
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_stretch_ratio = 2.0
+[node name="BattleLog" type="RichTextLabel" parent="." unique_id=1083520294]
+offset_left = 425.0
+offset_top = 5.0
+offset_right = 582.0
+offset_bottom = 396.0
+theme_override_font_sizes/normal_font_size = 14
 
-[node name="Options" type="VBoxContainer" parent="Options" unique_id=946702290]
-layout_mode = 0
-offset_top = 8.0
-offset_right = 56.0
-offset_bottom = 47.0
-script = ExtResource("4_lcjiy")
+[node name="CommandMenu" type="PanelContainer" parent="." unique_id=1242566892]
+offset_left = 14.0
+offset_top = 135.0
+offset_right = 79.0
+offset_bottom = 306.0
 
-[node name="Guard_Button" type="Button" parent="Options/Options" unique_id=1501767875]
+[node name="ButtonList" type="VBoxContainer" parent="CommandMenu" unique_id=2014282405]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Fight"
 
-[node name="Defend_Button" type="Button" parent="Options/Options" unique_id=1003705355]
+[node name="AttackButton" type="Button" parent="CommandMenu/ButtonList" unique_id=1981700073]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Guard
-"
+text = "Attack"
 
-[node name="Enemies" type="Control" parent="." unique_id=727127260]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_lock_ = true
+[node name="HeavyButton" type="Button" parent="CommandMenu/ButtonList" unique_id=515245489]
+layout_mode = 2
+text = "Heavy"
 
-[node name="BattleEnemy" parent="Enemies" unique_id=1666855800 instance=ExtResource("3_0npn6")]
-layout_mode = 0
-offset_left = 71.0
-offset_top = 16.0
-offset_right = 103.0
-offset_bottom = 48.0
+[node name="DefendButton" type="Button" parent="CommandMenu/ButtonList" unique_id=1616525170]
+layout_mode = 2
+text = "Defend"
 
-[node name="BattleEnemy2" parent="Enemies" unique_id=1376502302 instance=ExtResource("3_0npn6")]
-layout_mode = 0
-offset_left = 71.0
-offset_top = 51.0
-offset_right = 103.0
-offset_bottom = 83.0
+[node name="HealButton" type="Button" parent="CommandMenu/ButtonList" unique_id=1898079018]
+layout_mode = 2
+text = "Heal"
 
-[node name="BattleEnemy3" parent="Enemies" unique_id=297400950 instance=ExtResource("3_0npn6")]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 89.0
-offset_right = 104.0
-offset_bottom = 121.0
+[node name="ChargeButton" type="Button" parent="CommandMenu/ButtonList" unique_id=1755101966]
+layout_mode = 2
+text = "Charge"
 
-[node name="Players" type="Control" parent="." unique_id=2062588456]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_lock_ = true
+[node name="EnemyRow" type="HBoxContainer" parent="." unique_id=1327997549]
+anchors_preset = -1
+anchor_right = 0.147
+anchor_bottom = 0.634
+offset_left = 116.0
+offset_top = 68.0
+offset_right = 257.8
+offset_bottom = -145.6
 
-[node name="BattlePlayer" parent="Players" unique_id=136000718 instance=ExtResource("4_mhv3b")]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 6.0
-offset_right = 200.0
-offset_bottom = 38.0
+[node name="BattleEnemy" type="Button" parent="EnemyRow" unique_id=38088417]
+layout_mode = 2
+text = "Enemy 1"
+script = ExtResource("6_b1i6x")
 
-[node name="BattlePlayer2" parent="Players" unique_id=111278212 instance=ExtResource("4_mhv3b")]
-layout_mode = 0
-offset_left = 185.0
-offset_top = 38.0
-offset_right = 217.0
-offset_bottom = 70.0
-texture_normal = ExtResource("5_lcjiy")
+[node name="BattleEnemy2" type="Button" parent="EnemyRow" unique_id=1450769818]
+layout_mode = 2
+text = "Enemy 2"
+script = ExtResource("6_b1i6x")
 
-[node name="BattlePlayer3" parent="Players" unique_id=1648369590 instance=ExtResource("4_mhv3b")]
-layout_mode = 0
-offset_left = 205.0
-offset_top = 64.0
-offset_right = 237.0
-offset_bottom = 96.0
-texture_normal = ExtResource("6_ol6im")
+[node name="BattleEnemy3" type="Button" parent="EnemyRow" unique_id=1096817477]
+layout_mode = 2
+text = "Enemy 3"
+script = ExtResource("6_b1i6x")
 
-[node name="BattlePlayer4" parent="Players" unique_id=535008851 instance=ExtResource("4_mhv3b")]
-layout_mode = 0
-offset_left = 230.0
-offset_top = 92.0
-offset_right = 262.0
-offset_bottom = 124.0
-texture_normal = ExtResource("7_b1i6x")
+[node name="PlayerRow" type="HBoxContainer" parent="." unique_id=1744818961]
+offset_left = 96.0
+offset_top = 332.0
+offset_right = 388.0
+offset_bottom = 372.0
+
+[node name="BattlePlayer" type="Button" parent="PlayerRow" unique_id=242904984]
+layout_mode = 2
+text = "Player 1"
+script = ExtResource("8_sl0w2")
+
+[node name="BattlePlayer2" type="Button" parent="PlayerRow" unique_id=1711394956]
+layout_mode = 2
+text = "Player 2"
+script = ExtResource("8_sl0w2")
+
+[node name="BattlePlayer3" type="Button" parent="PlayerRow" unique_id=76790587]
+layout_mode = 2
+text = "Player 3"
+script = ExtResource("8_sl0w2")
+
+[node name="BattlePlayer4" type="Button" parent="PlayerRow" unique_id=903366278]
+layout_mode = 2
+text = "Player 4"
+script = ExtResource("8_sl0w2")

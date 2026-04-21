@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://sp6q0rb4k7he"]
+
+[ext_resource type="Script" uid="uid://j2aremf0r0x4" path="res://scripts/action.gd" id="1_356p4"]
+
+[resource]
+script = ExtResource("1_356p4")
+action_name = "Heal"
+type = 2
+mp_cost = 15
+base_power = 35
+metadata/_custom_type_script = "uid://j2aremf0r0x4"

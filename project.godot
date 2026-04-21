@@ -15,10 +15,14 @@ run/main_scene="uid://bpxn01f3qr7be"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+DamageCalc="*uid://lcv4j8mjhk8m"
+
 [display]
 
-window/size/viewport_width=320
-window/size/viewport_height=180
+window/size/viewport_width=600
+window/size/viewport_height=400
 window/size/window_width_override=960
 window/size/window_height_override=540
 window/stretch/mode="viewport"

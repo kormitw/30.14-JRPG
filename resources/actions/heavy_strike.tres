@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Action" format=3 uid="uid://bfhp6wc3icl65"]
+
+[ext_resource type="Script" uid="uid://j2aremf0r0x4" path="res://scripts/action.gd" id="1_tdloo"]
+
+[resource]
+script = ExtResource("1_tdloo")
+action_name = "Heavy Strike"
+type = 3
+base_power = 50
+metadata/_custom_type_script = "uid://j2aremf0r0x4"
