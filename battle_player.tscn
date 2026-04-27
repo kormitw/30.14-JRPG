@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://dn1xbc5px8irp"]
 
-[ext_resource type="Texture2D" uid="uid://bnjc76kqbgrai" path="res://Sprites/Tiles/Transparent/creature_014.png" id="1_xl3td"]
+[ext_resource type="Texture2D" uid="uid://ccfn5fpswhv4v" path="res://Sprites/Tiles/Transparent/creature_028.png" id="1_xl3td"]
 
 [node name="BattlePlayer" type="TextureButton" unique_id=136000718]
 self_modulate = Color(0.10779489, 0.7526042, 0.12794518, 1)
-offset_left = 167.0
 offset_top = 1.0
-offset_right = 199.0
+offset_right = 32.0
 offset_bottom = 33.0
+size_flags_horizontal = 4
 texture_normal = ExtResource("1_xl3td")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1892556425]
+position = Vector2(17, 16)
+texture = ExtResource("1_xl3td")
+
+[node name="HPBar" type="ProgressBar" parent="." unique_id=2045037226]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 33.0
+offset_right = 39.0
+offset_bottom = 60.0

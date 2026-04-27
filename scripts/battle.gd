@@ -61,6 +61,7 @@ func _log(text: String):
 func _update_buttons():
 	for enemy in enemies:
 		enemy.disabled = not enemy.is_alive()
+		enemy.visible = enemy.is_alive()
 	for player in players:
 		player.disabled = not player.is_alive()
 
